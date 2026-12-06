@@ -29,11 +29,8 @@ title: Home
             -moz-osx-font-smoothing: grayscale;
             word-break: break-word;
             margin: 0;
-            /* NOTE: removed display:flex / justify-content:center / align-items:center.
-     Those were centering the ENTIRE page and breaking a full-width hero
-     inside an existing Jekyll page. Centering is done per-element below. */
         }
-
+      
         img {
             max-width: 100%;
             height: auto;
@@ -49,8 +46,6 @@ title: Home
             padding: 40px 0;
         }
 
-            /* Base styles for the overlay (was missing – only the media query
-   targeted .bg-overlay, so on desktop it did nothing). */
             .creative-hero--section .bg-overlay {
                 position: absolute;
                 inset: 0;
@@ -94,6 +89,12 @@ title: Home
             animation: fadeInUp 0.6s ease-in-out 1.6s forwards;
         }
 
+            .btn-holder {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
         /* ============================================================
    KEYFRAMES
    ============================================================ */
@@ -120,11 +121,9 @@ title: Home
         }
 
         /* ============================================================
-   BUTTONS (shared base – replaces the bare `button {}` selector
-   so <a class="btn"> and <a class="bttn"> both work)
+   BUTTONS 
    ============================================================ */
-        .btn,
-        .bttn {
+        .btn {
             display: inline-block;
             font-family: inherit;
             font-size: 16px;
@@ -142,6 +141,25 @@ title: Home
             transition: all 0.3s ease;
         }
 
+        .bttn {
+            display: inline-block;
+            font-family: inherit;
+            font-size: 16px;
+            line-height: .4;
+            letter-spacing: 4px;
+            padding: 20px 50px;
+            margin: 10px;
+            border-radius: 150px;
+            border: 1px solid rgb(28, 31, 30);
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            padding: 20px 150px;
+        }
+
         /* ---- Button 6 – "bubble" ---- */
         .btn-6 {
             background-color: #000;
@@ -154,9 +172,9 @@ title: Home
             }
         }
 
-        /* ---- Sliding buttons (.hover-slide-left) ----
-   A pseudo-element slides in from the left; the <span> text
-   sits above it and shifts slightly to emphasise the motion. */
+        /* ---- Sliding buttons (.hover-slide-left) ---- */
+
+        
         .btn-2 {
             background: transparent;
             color: #000;
@@ -196,15 +214,12 @@ title: Home
                 }
 
         /* ============================================================
-   HR  – 20px wider than the header (auto-container) section
-   - auto-container max-width = 1310px  → hr max-width = 1330px
-   - on small screens auto-container's content box = 100% - 30px
-     (15px padding each side), so hr = 100% - 10px = +20px wider
+   HR horizontal line styling
    ============================================================ */
         .creative-hero--section hr {
             border: 0;
             border-top: 1px solid rgba(0, 0, 0);
-            width: calc(100% - 10px); /* 20px wider than the padded content box */
+            width: calc(100% - 10px); 
             max-width: 370px; 
             margin: 20px auto;
         }
@@ -438,10 +453,10 @@ title: Home
 
         <div class="btn-holder">
             <a href="https://google.com" class="bttn btn-2 hover-slide-left" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-                <span>Samples</span>
+                <span>COLOR GRADING SAMPLES</span>
             </a>
             <a href="https://google.com" class="bttn btn-2 hover-slide-left" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-                <span>Samples</span>
+                <span>EDITING SAMPLES</span>
             </a>
         </div>
 
@@ -452,8 +467,6 @@ title: Home
     </section>
 </body>
 </html>
-
-
 
 
 {% for post in paginator.posts %}
