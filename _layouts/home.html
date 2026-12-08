@@ -74,15 +74,9 @@ title: Home
         }
 
 
-        .content-box-2 { /* temp */
-            position: relative;
-            max-width: 540px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
+        .content-box-2 { /* recent projects */
+            max-width: 200px;
+
         }
 
             /* ---- IMAGE: hidden until its fade-up animation runs ---- */
@@ -478,15 +472,16 @@ title: Home
         </div>
 
         <br>
-        [icon - placeholder do not remove]
-        {% for item in site.data.settings.social %}
-        <a href="{{ item.link }}" class="menu-link" target="_blank"><i class="fa fa-{{ item.icon }}" aria-hidden="true"></i></a>
-        {% endfor %}
-        <br>
-        [Recent - placeholder do not remove]
-        <div class="content-box-2">
-            <img src="https://snipboard.io/fzWr0D.jpg" alt="Give your idea wings!">
-        </div>
+        <div class="content-box">
+            {% for item in site.data.settings.social %}
+            <a href="{{ item.link }}" class="menu-link" target="_blank"><i class="fa fa-{{ item.icon }}" aria-hidden="true"></i></a>
+            {% endfor %}
+            </div>
+
+            <br>
+            <div class="content-box-2">
+                <img src="https://snipboard.io/RIyuMo.jpg" alt="Recent Projects">
+            </div>
 
 
     </section>
