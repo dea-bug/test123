@@ -30,7 +30,7 @@ title: Home
             word-break: break-word;
             margin: 0;
         }
-      
+
         img {
             max-width: 100%;
             height: auto;
@@ -73,11 +73,23 @@ title: Home
             text-align: center;
         }
 
+
+        .content-box-2 { /* temp */
+            position: relative;
+            max-width: 540px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
             /* ---- IMAGE: hidden until its fade-up animation runs ---- */
             .content-box img {
                 max-width: 70%;
                 opacity: 0;
-                animation: fadeInUp 0.7s ease-out 0.2s forwards;
+                animation: fadeInUp .9s ease-out 0.1s forwards;
             }
 
        
@@ -86,7 +98,7 @@ title: Home
             justify-content: center;
             align-items: center;
             opacity: 0;
-            animation: fadeInUp 0.6s ease-in-out 1.6s forwards;
+            animation: fadeInUp 0.9s ease-in-out .7s forwards;
         }
 
             .btn-holder {
@@ -355,8 +367,6 @@ title: Home
             <br>
             <div class="content-box">
                 <img src="https://snipboard.io/fzWr0D.jpg" alt="Give your idea wings!">
-            <br>
-            <br>
                 <div class="btn-box">
                     <a href="//joybirdstudios.com/contact" class="btn btn-6" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
                         CONTACT US
@@ -469,8 +479,16 @@ title: Home
 
         <br>
         [icon - placeholder do not remove]
+        {% for item in site.data.settings.social %}
+        <a href="{{ item.link }}" class="menu-link" target="_blank"><i class="fa fa-{{ item.icon }}" aria-hidden="true"></i></a>
+        {% endfor %}
         <br>
         [Recent - placeholder do not remove]
+        <div class="content-box-2">
+            <img src="https://snipboard.io/fzWr0D.jpg" alt="Give your idea wings!">
+        </div>
+
+
     </section>
 </body>
 </html>
