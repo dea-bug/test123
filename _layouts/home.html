@@ -76,7 +76,7 @@ title: Home
 
         .content-box-2 { /* recent projects */
             max-width: 200px;
-
+            width: 100%;
         }
 
         .content-box-3 { /* social icons */
@@ -478,7 +478,7 @@ title: Home
         </div>
 
         <br>
-        <div class="content-box">
+        <div class="content-box-3">
             {% for item in site.data.settings.social %}
             <a href="{{ item.link }}" class="menu-link" target="_blank"><i class="fa fa-{{ item.icon }}" aria-hidden="true"></i></a>
             {% endfor %}
